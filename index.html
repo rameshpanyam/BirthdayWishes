@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday Sunny! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fdfbfb 50%, #a8edea 75%, #fed6e3 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Cake Animation */
+        .cake-container {
+            margin-top: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .cake {
+            font-size: 80px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+        }
+
+        /* Name Title */
+        .name-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: #e74c3c;
+            margin: 20px 0 10px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .sunny-name {
+            display: inline-block;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(4rem, 15vw, 8rem);
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff, #5f27cd, #ff6b6b);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 2s ease infinite, glow 2s ease-in-out infinite alternate, bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.8)) drop-shadow(0 0 60px rgba(254, 202, 87, 0.6));
+            margin: 10px 0 20px 0;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.8)) drop-shadow(0 0 60px rgba(254, 202, 87, 0.6)); }
+            to { filter: drop-shadow(0 0 50px rgba(255, 107, 107, 1)) drop-shadow(0 0 80px rgba(254, 202, 87, 0.9)) drop-shadow(0 0 100px rgba(255, 159, 243, 0.7)); }
+        }
+
+        .birthday-text {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Wishes Cards */
+        .wishes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 600px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            transform: translateX(-100vw);
+            animation: slideIn 0.8s ease-out forwards;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .wish-card:nth-child(1) { animation-delay: 0.5s; }
+        .wish-card:nth-child(2) { animation-delay: 1s; }
+        .wish-card:nth-child(3) { animation-delay: 1.5s; }
+
+        @keyframes slideIn {
+            to { transform: translateX(0); }
+        }
+
+        .wish-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .wish-title {
+            font-size: 1.3rem;
+            color: #f39c12;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .wish-text {
+            color: #2c3e50;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Special Love Story Card */
+        .love-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 159, 243, 0.15), rgba(255, 255, 255, 0.9));
+            border: 2px solid rgba(255, 107, 107, 0.5);
+        }
+
+        .love-card .wish-title {
+            color: #e74c3c;
+        }
+
+        /* Success Card */
+        .success-card {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(84, 160, 255, 0.15), rgba(255, 255, 255, 0.9));
+            border: 2px solid rgba(46, 204, 113, 0.5);
+        }
+
+        .success-card .wish-title {
+            color: #27ae60;
+        }
+
+        /* Brother Card */
+        .brother-card {
+            background: linear-gradient(135deg, rgba(84, 160, 255, 0.15), rgba(95, 39, 205, 0.15), rgba(255, 255, 255, 0.9));
+            border: 2px solid rgba(84, 160, 255, 0.5);
+        }
+
+        .brother-card .wish-title {
+            color: #3498db;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding: 30px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 2.5s both;
+        }
+
+        .footer-text {
+            color: #e74c3c;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-hearts {
+            font-size: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .cake { font-size: 60px; }
+            .wish-card { padding: 20px; }
+            .wish-icon { font-size: 35px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Hearts Background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Confetti -->
+    <div id="confetti"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Cake -->
+        <div class="cake-container">
+            <span class="cake">🎂</span>
+        </div>
+
+        <!-- Birthday Greeting -->
+        <h1 class="name-title">🎉 Happy Birthday 🎉</h1>
+        <div class="sunny-name">✨ SUNNY ✨</div>
+        <p class="birthday-text">🌟 Wishing You The Most Amazing Day! 🌟</p>
+
+        <!-- Wishes Cards -->
+        <div class="wishes-container">
+            <!-- Brother Card -->
+            <div class="wish-card brother-card">
+                <span class="wish-icon">💙</span>
+                <h3 class="wish-title">The Most Understanding Brother</h3>
+                <p class="wish-text">
+                    You have the most beautiful heart! As a brother, you're understanding, caring, and always there when needed. Your patience and kindness make you one in a million. Anyone who has you in their life is truly blessed! 👨‍👦💙
+                </p>
+            </div>
+
+            <!-- Success Card -->
+            <div class="wish-card success-card">
+                <span class="wish-icon">🚀</span>
+                <h3 class="wish-title">Your Success Story Begins Now!</h3>
+                <p class="wish-text">
+                    May this birthday mark the end of all your struggles and the beginning of incredible success! 🎯 Your hard work, persistence, and dedication WILL pay off with the BIGGEST reward you've ever imagined. The perfect job is on its way to you — one that recognizes your true worth and potential! The universe is aligning everything for your grand success! 💼✨
+                </p>
+            </div>
+
+            <!-- Love Story Card -->
+            <div class="wish-card love-card">
+                <span class="wish-icon">💕</span>
+                <h3 class="wish-title">A Beautiful Love Story</h3>
+                <p class="wish-text">
+                    May your beautiful love story blossom into a lifetime of happiness! 💒 Wishing that your journey with your special someone leads to the most magical wedding and the beginning of a wonderful new chapter together. May your love grow stronger each day, and may you both build a home filled with endless love, laughter, and beautiful memories! Here's to new beginnings and happily ever after! 💍💕
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">May this year bring you everything your heart desires!</p>
+            <p class="footer-text">Keep shining, keep smiling, keep being amazing! 🌈</p>
+            <div class="footer-hearts">❤️ 🧡 💛 💚 💙 💜</div>
+            <p style="color: #c0392b; margin-top: 20px; font-size: 0.9rem;">
+                Made with lots of love for Sunny 🌞
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create Floating Hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '🧡', '💛'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 7000);
+            }, 500);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#f39c12', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#1abc9c', '#f1c40f'];
+            
+            setInterval(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confettiContainer.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 6000);
+            }, 200);
+        }
+
+        // Play celebration sound (optional)
+        function playCelebration() {
+            // Create a subtle celebration effect
+            document.body.style.animation = 'none';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 10);
+        }
+
+        // Initialize
+        window.onload = function() {
+            createStars();
+            createHearts();
+            createConfetti();
+            playCelebration();
+        };
+    </script>
+</body>
+</html>
